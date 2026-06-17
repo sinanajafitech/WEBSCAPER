@@ -1,0 +1,104 @@
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: #f5f6f8;
+  color: #1b1f23;
+}
+header {
+  background: #1b2733;
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+header h1 { margin: 0; font-size: 20px; }
+.stats { display: flex; gap: 16px; font-size: 13px; color: #c7d0d9; }
+.stats strong { color: white; font-size: 15px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 24px;
+  background: white;
+  border-bottom: 1px solid #e1e4e8;
+  align-items: center;
+}
+.toolbar input, .toolbar select, .toolbar button {
+  padding: 7px 10px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font-size: 13px;
+}
+#search { flex: 1; min-width: 220px; }
+.toolbar button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.toolbar button:hover { background: #1d4ed8; }
+.refresh-group { display: flex; gap: 6px; margin-left: auto; }
+.refresh-group button { background: #16794a; }
+.refresh-group button:hover { background: #115d38; }
+.refresh-group button:disabled { background: #9aa5b1; cursor: not-allowed; }
+
+.refresh-status {
+  margin: 0 24px;
+  padding: 10px 14px;
+  background: #eef6ff;
+  border: 1px solid #b6d9ff;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  white-space: pre-wrap;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+table {
+  width: calc(100% - 48px);
+  margin: 16px 24px 40px;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #eef0f2;
+  font-size: 13px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+th {
+  background: #f0f2f5;
+  position: sticky;
+  top: 0;
+  font-weight: 600;
+}
+td[contenteditable="true"] {
+  cursor: text;
+}
+td[contenteditable="true"]:hover {
+  background: #fffbe6;
+}
+td[contenteditable="true"]:focus {
+  background: #fff8d6;
+  outline: 2px solid #f0c419;
+  white-space: normal;
+}
+tr.saved td { transition: background 0.4s; }
+tr.saved-flash td { background: #e6ffed; }
+a.website-link { color: #2563eb; }
+button.btn-delete {
+  background: transparent;
+  border: none;
+  color: #b42318;
+  cursor: pointer;
+  font-size: 13px;
+}
+button.btn-delete:hover { text-decoration: underline; }

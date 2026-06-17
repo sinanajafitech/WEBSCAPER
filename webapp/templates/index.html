@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Business Directory</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Business Directory</h1>
+  <div class="stats" id="stats">
+    <span><strong id="stat-total">{{ counts.total }}</strong> businesses</span>
+    <span><strong id="stat-email">{{ counts.with_email }}</strong> with email</span>
+    <span><strong id="stat-phone">{{ counts.with_phone }}</strong> with phone</span>
+  </div>
+</header>
+
+<section class="toolbar">
+  <input id="search" type="text" placeholder="Search name, email, phone, address...">
+
+  <select id="filter-source">
+    <option value="">All sources</option>
+    {% for s in sources %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+  </select>
+
+  <select id="filter-city">
+    <option value="">All cities</option>
+    {% for c in cities %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+  </select>
+
+  <select id="filter-category">
+    <option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+  </select>
+
+  <button id="btn-export">Export CSV</button>
+
+  <span class="refresh-group">
+    <select id="refresh-source">
+      <option value="all">Both sites</option>
+      <option value="iranilink">iranilink.co.uk</option>
+      <option value="londoniha">londoniha.com</option>
+    </select>
+    <button id="btn-refresh">Refresh from source</button>
+  </span>
+</section>
+
+<div id="refresh-status" class="refresh-status" hidden></div>
+
+<table id="table">
+  <thead>
+    <tr>
+      <th>Name</th><th>Category</th><th>City</th><th>Address</th>
+      <th>Postcode</th><th>Phone</th><th>Email</th><th>Website</th>
+      <th>Source</th><th></th>
+    </tr>
+  </thead>
+  <tbody id="table-body"></tbody>
+</table>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
